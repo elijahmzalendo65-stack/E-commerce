@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    min-width: 320px;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background-color: #f8f8f8fc;
+    color: #0f172a;
+    line-height: 1.5;
+    -webkit-font-smoothing: anatialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+button:disabled {
+    cursor: not-allowed;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+
+    --background: #f8fafc;
+    --surface: #ffffff;
+
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+
+    --border: #e2e8f0;
+
+    --success: #16a34a;
+    --danger: #dc2626;
+
+    --radius: 16px;
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23,42,0.08);
+}
+
+button,
+a,
+input,
+select,
+article,
+img {
+    transition: all 0.2s ease-in-out;
+}
+a{
+    text-decoration: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229,0.12);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.product-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-dark);
+
+}
+
+.secondary-button {
+    background-color: white;
+    color: var(--text-primary);
+    border: 1pxx solid var(--border);
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+
+.secondary-button:hover {
+    background-color: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    
+    to {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.fade-in{
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease forwards;
+}
+
+.scale-in {
+    animation: scaleIn 0.25s ease forwards;
+}
+
+@media(max-width: 480px) {
+    .product-image {
+        height: 160px;
+    }
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(79, 70, 229,0.5);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
