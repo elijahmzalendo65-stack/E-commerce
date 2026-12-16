@@ -1,5 +1,5 @@
 
-import { ShoppingBag, Search, Menu } from "lucide-react";
+import { ShoppingBag, Search } from "lucide-react";
 
 interface HeaderProps {
   cartCount: number;

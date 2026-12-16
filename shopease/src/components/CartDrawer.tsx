@@ -1,4 +1,4 @@
-import { Minus, Plus, Trash2, X, ShoppingBag } from "lucide-react";
+import { Plus, Trash2, X, ShoppingBag } from "lucide-react";
 import type { CartItem } from "../types";
 
 interface CartDrawerProps {
