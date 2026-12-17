@@ -6,7 +6,6 @@ interface ProductCardProps {
     onAddCart: (product: Product) => void;
     onViewProduct: (product: Product) => void;
 }
-
 export default function ProductCard({
     product,
     onAddCart,
@@ -28,7 +27,6 @@ export default function ProductCard({
                 <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
                     {product.category}
                 </p>
-
                 <button onClick={() => onViewProduct(product)} className="mt-2 flex items-left font-semibold text-slate-900 hover:text-indigo-600">
                     {product.name}
                 </button>
@@ -41,13 +39,11 @@ export default function ProductCard({
                     <p className="text-lg font-bold text-slate-900">
                         KSh {product.price.toLocaleString("en-KE")}
                     </p>
-
                     <button onClick={() => onAddCart(product)} disabled={product.stock === 0} className="rounded-xl bg-indigo-600 p-3 text-white transition hover:bg-indigo-700 disabled:bg-slate-300" 
                         aria-label={'Add $ {product.name} to cart'}>
                             <ShoppingCart size={18} />
                     </button>
                 </div>
-
                 <p className="mt-2 text-xs text-slate-500">
                     {product.stock > 0 ? '${product.stock} available' : "Out of stock"}
                 </p>

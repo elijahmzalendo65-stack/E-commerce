@@ -8,12 +8,10 @@ export interface Product {
     rating: number;
     stock: number;
 }
-
 export interface CartItem {
     product: Product;
     quantity: number;
 }
-
 export interface CustomersDetails {
     fullName: string;
     email: string;

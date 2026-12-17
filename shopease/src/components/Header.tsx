@@ -1,13 +1,11 @@
 
 import { ShoppingBag, Search } from "lucide-react";
-
 interface HeaderProps {
   cartCount: number;
   search: string;
   setSearch: (value: string) => void;
   onOpenCart: () => void;
 }
-
 export default function Header({
   cartCount,
   search,
@@ -21,19 +19,16 @@ export default function Header({
           <div className="rounded-xl bg-indigo-600 p-2 text-white">
             <ShoppingBag size={22} />
           </div>
-
           <h1 className="text-xl font-bold text-slate-900">
             ShopEase
           </h1>
         </div>
-
         <div className="hidden max-w-md flex-1 md:block">
           <div className="relative">
             <Search
               size={18}
               className="absolute left-3 top-3 text-slate-400"
             />
-
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -42,7 +37,6 @@ export default function Header({
             />
           </div>
         </div>
-
         <button
           onClick={onOpenCart}
           className="relative flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
@@ -57,7 +51,6 @@ export default function Header({
           )}
         </button>
       </div>
-
       <div className="mx-auto block max-w-7xl px-4 pb-3 md:hidden">
         <input
           value={search}

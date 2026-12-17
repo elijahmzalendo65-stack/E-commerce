@@ -1,6 +1,5 @@
 import { Plus, Trash2, X, ShoppingBag } from "lucide-react";
 import type { CartItem } from "../types";
-
 interface CartDrawerProps {
     open: boolean;
     cart: CartItem[];
@@ -10,7 +9,6 @@ interface CartDrawerProps {
     onRemove: (id: number) => void;
     onCheckout: () => void;
 }
-
 export default function CartDrawer({
     open,
     cart,
@@ -21,7 +19,6 @@ export default function CartDrawer({
     onCheckout,
 }: CartDrawerProps) {
     if (!open) return null;
-
     return (
         <div className="fixed inset-0 z-50">
             <button
@@ -43,7 +40,6 @@ export default function CartDrawer({
                         <X />
                     </button>
                 </div>
-
                 {cart.length === 0 ? (
                     <div className="flex flex-1 flex-col items-center justify-center p-6">
                         <ShoppingBag size={48} className="text-slate-300" />
@@ -75,18 +71,15 @@ export default function CartDrawer({
                                             item.product.price * item.quantity
                                         ).toLocaleString("en-KE")}
                                     </p>
-
                                     <div className="mt-3 flex items-center gap-3">
                                         <button onClick={() => onUpdateQuantity(
                                             item.product.id,
                                             item.quantity - 1
-
                                         )} disabled={item.quantity <= 1}
                                         aria-label="Increase quantity" 
                                         className="rounded-lg border p-1 disabled:opacity-40">
                                             <Plus size={14}/>
                                         </button>
-                                        
                                         <button
                                             onClick={() => onRemove(
                                                 item.product.id)}
@@ -104,7 +97,6 @@ export default function CartDrawer({
                         <span className="font-semibold">
                             Total
                         </span>
-                        
                         <span className="text-xl font-bold text-indigo-600">
                             KSh
                             {total.toLocaleString("en-KE")}

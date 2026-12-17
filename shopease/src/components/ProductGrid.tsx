@@ -1,13 +1,11 @@
 import type { Product } from "../types";
 import ProductCard from "./ProductCard";
-
 interface ProductGridProps {
     products: Product[];
     onAddToCart: (product: Product) => void;
     onViewProduct: (product: Product) => void;
 
 }
-
 export default function ProductGrid({
     products,
     onAddToCart,
@@ -31,7 +29,6 @@ export default function ProductGrid({
                 <ProductCard key={product.id} product={product} onAddCart={onAddToCart} 
                 onViewProduct={onViewProduct}/>
             ))}
-
         </div>
     );
 }

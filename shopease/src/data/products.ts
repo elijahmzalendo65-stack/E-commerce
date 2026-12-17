@@ -11,7 +11,6 @@ export const products: Product[] = [
     rating: 4.8,
     stock:  15,
     },
-
     {
         id: 2,
         name: "Smart Watch",
